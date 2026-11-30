@@ -1,0 +1,48 @@
+{
+  "interpretation": "Exploratory percentile intervals from dyad-level resampling. They describe variability under this network-resampling scheme. Dyads can share nodes, so these are not claimed to be IID confidence intervals, significance tests, population-generalisation claims, causal intervals, or permutation tests. Edges within a dyad stay together and the within/cross category never changes.",
+  "intervals": {
+    "delta_R": {
+      "bootstrap_mean": 0.06303398620055262,
+      "bootstrap_sd": 0.006726344585127301,
+      "ci_high": 0.07610725735669686,
+      "ci_low": 0.049741630533305124
+    },
+    "delta_R_percentage_points": {
+      "bootstrap_mean": 6.303398620055262,
+      "bootstrap_sd": 0.6726344585127301,
+      "ci_high": 7.6107257356696865,
+      "ci_low": 4.974163053330512
+    },
+    "rate_cross": {
+      "bootstrap_mean": 0.6892948294027237,
+      "bootstrap_sd": 0.004187958005183397,
+      "ci_high": 0.69746357376544,
+      "ci_low": 0.680911651236115
+    },
+    "rate_within": {
+      "bootstrap_mean": 0.7523288156032765,
+      "bootstrap_sd": 0.00524135530013861,
+      "ci_high": 0.7623664481941153,
+      "ci_low": 0.7419241080682372
+    }
+  },
+  "point_estimates": {
+    "delta_R": 0.06295403777853459,
+    "delta_R_percentage_points": 6.295403777853458,
+    "rate_cross": 0.689388356669123,
+    "rate_within": 0.7523423944476576
+  },
+  "settings": {
+    "B": 10000,
+    "ci_level": 0.95,
+    "interval_method": "exploratory_percentile_range",
+    "n_dyads": 16064,
+    "percentile_quantiles": [
+      2.5,
+      97.5
+    ],
+    "resampling_unit": "unordered_dyad",
+    "rng": "numpy.random.default_rng(seed) -> PCG64; rng.integers per draw",
+    "seed": 3019
+  }
+}

@@ -1,0 +1,4 @@
+category,total_directed_edges,reciprocated_directed_edges,unreciprocated_directed_edges,reciprocity,share_of_all_directed_edges
+within,8645,6504,2141,0.7523423944476576,0.3467848690280396
+cross,16284,11226,5058,0.689388356669123,0.6532151309719604
+overall,24929,17730,7199,0.7112198644149385,1.0

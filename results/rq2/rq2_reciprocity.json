@@ -1,0 +1,84 @@
+{
+  "R_within_over_R_cross": 1.0913186844099108,
+  "categories": {
+    "cross": {
+      "reciprocated_directed_edges": 11226,
+      "reciprocity": 0.689388356669123,
+      "share_of_all_directed_edges": 0.6532151309719604,
+      "total_directed_edges": 16284,
+      "unreciprocated_directed_edges": 5058
+    },
+    "overall": {
+      "reciprocated_directed_edges": 17730,
+      "reciprocity": 0.7112198644149385,
+      "share_of_all_directed_edges": 1.0,
+      "total_directed_edges": 24929,
+      "unreciprocated_directed_edges": 7199
+    },
+    "within": {
+      "reciprocated_directed_edges": 6504,
+      "reciprocity": 0.7523423944476576,
+      "share_of_all_directed_edges": 0.3467848690280396,
+      "total_directed_edges": 8645,
+      "unreciprocated_directed_edges": 2141
+    }
+  },
+  "checks": {
+    "dyad_partition_consistent": true,
+    "n_directed_edges": 24929,
+    "n_dyads": 16064,
+    "n_dyads_cross": 10671,
+    "n_dyads_within": 5393,
+    "n_mutual_dyads": 8865,
+    "n_mutual_dyads_cross": 5613,
+    "n_mutual_dyads_within": 3252,
+    "n_unidirectional_dyads": 7199,
+    "reciprocated_edges_is_even": true,
+    "within_plus_cross_equals_all_edges": true,
+    "within_plus_cross_equals_all_reciprocated": true
+  },
+  "delta_R": 0.06295403777853459,
+  "delta_R_percentage_points": 6.295403777853458,
+  "delta_R_relative_to_R_cross": 0.09131868440991069,
+  "graph": {
+    "n_departments": 42,
+    "n_isolated_nodes": 19,
+    "n_nodes_in_nodes_csv": 1005
+  },
+  "metric": "edge-based reciprocity (reciprocated directed edges / all directed edges)",
+  "not_a_reply_rate": true,
+  "reciprocal_pair_convention": "a mutual pair contributes two reciprocated directed edges, one per direction",
+  "rq2": "Is there reciprocity in within-department and cross-department linkages?",
+  "sanity_cross_check": {
+    "n_cross_edges": {
+      "expected_internal_check": 16284,
+      "match": true,
+      "observed": 16284
+    },
+    "n_cross_reciprocal_edges": {
+      "expected_internal_check": 11226,
+      "match": true,
+      "observed": 11226
+    },
+    "n_directed_edges": {
+      "expected_internal_check": 24929,
+      "match": true,
+      "observed": 24929
+    },
+    "n_reciprocal_edges": {
+      "expected_internal_check": 17730,
+      "match": true,
+      "observed": 17730
+    },
+    "n_within_edges": {
+      "expected_internal_check": 8645,
+      "match": true,
+      "observed": 8645
+    },
+    "n_within_reciprocal_edges": {
+      "expected_internal_check": 6504,
+      "match": true,
+      "observed": 6504
+    }
+  }
+}
