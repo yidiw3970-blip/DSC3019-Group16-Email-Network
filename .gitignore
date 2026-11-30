@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+*.log
+*.tmp
+# Generated poster is not part of the paper
+figures/network/email_network_atlas_poster.png
