@@ -8,6 +8,15 @@ This repository contains the code, public SNAP data, verification scripts, store
 - **RQ1 — Department mixing:** How do department labels align with directed email ties? We quantify categorical assortativity and compare it with 1,000 permutations of department labels.
 - **RQ2 — Reciprocity:** Are directed links more often mutual within departments than across departments? We calculate edge-based reciprocity and summarize uncertainty using 10,000 exploratory linked-dyad resamples.
 
+## Team and contributions
+
+Group 16 project members: **Wang Yidi**, **Wang Yiming**, and **Wang Zhaoyuan**.
+
+- **RQ1 — Departmental assortativity and label-permutation analysis:** **Wang Zhaoyuan (WZY)**.
+- **RQ2 — Within- versus cross-department reciprocity analysis:** **Wang Yiming (WYM)**.
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the contribution credits. These research-question credits identify who completed each analysis and do not alter the jointly authored final report.
+
 ## Results at a glance
 
 | Quantity | Result |
