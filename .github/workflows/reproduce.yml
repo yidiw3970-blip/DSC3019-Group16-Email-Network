@@ -2,23 +2,48 @@ name: Reproduce network analysis
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  verify:
+  reproduce:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Recompute RQ1
+      - name: Download original public SNAP inputs
+        run: |
+          mkdir -p data/raw
+          curl --fail --location --retry 4 --retry-delay 2 -o data/raw/email-Eu-core.txt.gz https://snap.stanford.edu/data/email-Eu-core.txt.gz
+          curl --fail --location --retry 4 --retry-delay 2 -o data/raw/email-Eu-core-department-labels.txt.gz https://snap.stanford.edu/data/email-Eu-core-department-labels.txt.gz
+          gzip -t data/raw/email-Eu-core.txt.gz data/raw/email-Eu-core-department-labels.txt.gz
+      - name: Reproduce RQ1 from raw SNAP data
         run: python analysis/rq1/reproduce_rq1.py
-      - name: Recompute RQ2 and bootstrap
+      - name: Reproduce RQ2 and exploratory resampling
         run: python analysis/rq2/rq2_reciprocity.py
       - name: Independently verify RQ2
         run: python analysis/rq2/verify_rq2.py
-      - name: Regenerate RQ2 figure
+      - name: Generate RQ2 figure
         run: python analysis/rq2/generate_figure_c1.py
+      - name: Generate employee network figure
+        run: python analysis/network/plot_employee_network.py
+      - name: Publish generated public data, results and figures
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw data/processed results/rq1 results/rq2 figures/rq1 figures/rq2 figures/network/email_network_constellation.*
+          if ! git diff --cached --quiet; then
+            git commit -m "Reproduce and publish DSC3019 network results"
+            git push
+          fi
