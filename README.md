@@ -14,8 +14,9 @@ Group 16 project members: **Wang Yidi**, **Wang Yiming**, and **Wang Zhaoyuan**.
 
 - **RQ1 — Departmental assortativity and label-permutation analysis:** **Wang Zhaoyuan (WZY)**.
 - **RQ2 — Within- versus cross-department reciprocity analysis:** **Wang Yiming (WYM)**.
+- **All other project components — Research framing, introduction, motivation, data preprocessing, network construction, employee-level network visualization, integrated discussion, limitations, conclusion, and final report assembly:** **Wang Yidi (WYD)**.
 
-See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the contribution credits. These research-question credits identify who completed each analysis and do not alter the jointly authored final report.
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the contribution credits. These credits record the team's agreed division of responsibilities and do not alter the jointly authored final report.
 
 ## Results at a glance
 
