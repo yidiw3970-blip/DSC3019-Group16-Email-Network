@@ -33,6 +33,8 @@ jobs:
         run: python analysis/rq2/rq2_reciprocity.py
       - name: Independently verify RQ2
         run: python analysis/rq2/verify_rq2.py
+      - name: Prepare output directories
+        run: mkdir -p figures/rq2 figures/network
       - name: Generate RQ2 figure
         run: python analysis/rq2/generate_figure_c1.py
       - name: Generate employee network figure
