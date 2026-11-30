@@ -32,6 +32,8 @@ from matplotlib.colors import to_rgba
 from matplotlib.patches import Circle
 
 ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT.parent.parent / 'figures' / 'network'
+OUTPUT.mkdir(parents=True, exist_ok=True)
 SEED = 3019
 BG = '#FFFFFF'
 WHITE = '#1E2933'
@@ -196,9 +198,9 @@ plt.rcParams['font.family']='DejaVu Sans'
 # Large single network, no labels on top of the figure.
 fig=plt.figure(figsize=(14.5,9.3),facecolor=BG,dpi=170)
 ax=fig.add_axes([0.02,0.02,.96,.96]);draw_atlas(ax)
-fig.savefig(ROOT/'email_network_constellation.png',dpi=235,facecolor=BG)
-fig.savefig(ROOT/'email_network_constellation.svg',facecolor=BG)
-fig.savefig(ROOT/'email_network_constellation.pdf',facecolor=BG)
+fig.savefig(OUTPUT/'email_network_constellation.png',dpi=235,facecolor=BG)
+fig.savefig(OUTPUT/'email_network_constellation.svg',facecolor=BG)
+fig.savefig(OUTPUT/'email_network_constellation.pdf',facecolor=BG)
 plt.close(fig)
 
 # Presentation poster, 16:9. Layout aligned with a left-side editorial strip.
@@ -225,6 +227,6 @@ fig.text(.26,.044,f'Display: {len(selected):,} actual undirected ties (subset)  
          fontsize=8.5,color='#53616E')
 fig.text(.26,.024,'Topology-informed display groups for spacing only; colors show formal departments. Not an assortativity test.',
          fontsize=8.0,color='#53616E')
-fig.savefig(ROOT/'email_network_atlas_poster.png',dpi=200,facecolor=BG)
+fig.savefig(OUTPUT/'email_network_atlas_poster.png',dpi=200,facecolor=BG)
 plt.close(fig)
 print('Saved white-background constellation PNG / SVG / PDF and atlas poster.')
