@@ -1,0 +1,24 @@
+name: Reproduce network analysis
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Recompute RQ1
+        run: python analysis/rq1/reproduce_rq1.py
+      - name: Recompute RQ2 and bootstrap
+        run: python analysis/rq2/rq2_reciprocity.py
+      - name: Independently verify RQ2
+        run: python analysis/rq2/verify_rq2.py
+      - name: Regenerate RQ2 figure
+        run: python analysis/rq2/generate_figure_c1.py
