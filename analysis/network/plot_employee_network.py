@@ -38,8 +38,8 @@ WHITE = '#1E2933'
 MUTED = '#53616E'
 SIX = ['#6AE8D0','#F7BD6F','#FE8D7A','#84B9FF','#CF9AF4','#A7D76A']
 
-nodes = pd.read_csv(ROOT/'nodes.csv')
-edges = pd.read_csv(ROOT/'edges.csv')
+nodes = pd.read_csv(ROOT.parent.parent/'data/processed/nodes.csv')
+edges = pd.read_csv(ROOT.parent.parent/'data/processed/edges.csv')
 assert set(nodes.columns) == {'node','department'}
 assert set(edges.columns) == {'source','target'}
 nodes = nodes.astype(int)
